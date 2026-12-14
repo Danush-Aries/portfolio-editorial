@@ -30,7 +30,7 @@ export default function Contact() {
         </li>
         <li>
           <a
-            href="https://www.linkedin.com/in/danushankar/"
+            href="https://linkedin.com/in/dhanush-shankar-u"
             target="_blank"
             rel="noopener noreferrer"
             className="accent-underline"
@@ -39,8 +39,8 @@ export default function Contact() {
           </a>
         </li>
         <li>
-          <a href="/resume.pdf" className="accent-underline">
-            Resume (PDF)
+          <a href="mailto:danushankar3@gmail.com?subject=Resume%20request" className="accent-underline">
+            Request resume
           </a>
         </li>
         <li>
