@@ -34,8 +34,7 @@ export default function Hero() {
 
         <p className="mt-10 max-w-[52ch] font-sans text-[17px] leading-[1.5] text-white/70">
           Dhanush Shankar — full-stack agent engineer working at the seam of AI,
-          security, and product. Currently at GITAM Bangalore, shipping from a
-          bedroom in Bangalore.
+          security, and product. 2026 CSE graduate from GITAM Bangalore, available for entry-level engineering roles.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[17px]">
