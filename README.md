@@ -1,4 +1,4 @@
-# portfolio-editorial
+# Editorial Engineering Portfolio
 
 A dark, type-led editorial portfolio for Dhanush Shankar — set in Fraunces &
 Inter, printed in the dark. Reads like an engineering journal, not a template.
@@ -8,14 +8,14 @@ Inter, printed in the dark. Reads like an engineering journal, not a template.
 Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4, Framer Motion 11,
 cmdk, Vercel Analytics + Speed Insights, `@vercel/og` for social cards.
 
-## Local dev
+## Quickstart
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000
+Open [http://localhost:3000](http://localhost:3000).
 
 ## Deploy
 
