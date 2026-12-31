@@ -23,7 +23,7 @@ const ITEMS = [
   },
   {
     date: "2026-05-28",
-    text: "Open to Summer 2026 internships. AI/ML, LLM infra, or red-team roles. Remote or Bangalore.",
+    text: "Open to entry-level engineering roles. AI/ML, LLM infra, or security roles. Remote or Bangalore.",
   },
 ];
 

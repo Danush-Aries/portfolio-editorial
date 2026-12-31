@@ -70,7 +70,7 @@ export default function OG() {
           }}
         >
           <span>danushankar3@gmail.com</span>
-          <span>Available — Summer 2026</span>
+          <span>Available — graduate engineering roles</span>
         </div>
         <div
           style={{
