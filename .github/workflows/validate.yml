@@ -20,14 +20,36 @@ jobs:
       - run: npm run build
       - run: npm install --prefix /tmp/portfolio-browser --no-save --package-lock=false playwright@1.51.1
       - run: /tmp/portfolio-browser/node_modules/.bin/playwright install --with-deps chromium
-      - name: Start production server and verify
+      - name: Serve static export and verify
         env:
           NODE_PATH: /tmp/portfolio-browser/node_modules
         run: |
-          npm run start -- --hostname 127.0.0.1 > /tmp/portfolio-server.log 2>&1 &
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const http = require("node:http");
+            const root = path.resolve("out");
+            const types = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".json": "application/json", ".woff2": "font/woff2", ".txt": "text/plain", ".webmanifest": "application/manifest+json" };
+            http.createServer((req, res) => {
+              const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+              const clean = urlPath.replace(/\/+$/, "") || "/";
+              const candidates = clean === "/" ? ["index.html"] : [clean.slice(1), clean.slice(1) + ".html", clean.slice(1) + "/index.html"];
+              for (const rel of candidates) {
+                const file = path.resolve(root, rel);
+                if (!file.startsWith(root + path.sep) && file !== path.join(root, "index.html")) continue;
+                if (fs.existsSync(file) && fs.statSync(file).isFile()) {
+                  res.writeHead(200, { "content-type": types[path.extname(file)] || "application/octet-stream" });
+                  fs.createReadStream(file).pipe(res);
+                  return;
+                }
+              }
+              res.writeHead(404);
+              res.end("Not found");
+            }).listen(3000, "127.0.0.1");
+          ' > /tmp/portfolio-server.log 2>&1 &
           pid=$!
-          trap 'kill "$pid" || true' EXIT
-          for i in {1..60}; do
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..30}; do
             if curl -fsS http://127.0.0.1:3000/ >/dev/null; then break; fi
             sleep 1
           done
