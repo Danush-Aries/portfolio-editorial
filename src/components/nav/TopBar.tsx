@@ -13,7 +13,7 @@ export default function TopBar() {
         >
           d/s
         </Link>
-        <nav className="flex items-center gap-6 font-mono text-[11px] uppercase tracking-widest text-white/60">
+        <nav className="flex items-center gap-3 sm:gap-6 font-mono text-[11px] uppercase tracking-widest text-white/60">
           <Link href="/#work" className="hover:text-accent transition-colors">
             Work
           </Link>

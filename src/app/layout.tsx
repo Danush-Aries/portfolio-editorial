@@ -40,14 +40,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Dhanush Shankar",
     description:
-      "Full-stack agent engineer. AI, security, product. Available for Summer 2026 internships.",
+      "Full-stack agent engineer. AI, security, product. Available for graduate engineering roles.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Dhanush Shankar",
     description:
-      "Full-stack agent engineer. AI, security, product. Available for Summer 2026 internships.",
+      "Full-stack agent engineer. AI, security, product. Available for graduate engineering roles.",
   },
 };
 

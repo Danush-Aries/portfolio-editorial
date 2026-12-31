@@ -46,7 +46,7 @@ export default function Footer() {
           <div className="font-mono-meta mb-3">Elsewhere</div>
           <div className="space-y-1.5 text-[14px] text-white/70">
             <a
-              href="https://www.linkedin.com/in/danushankar/"
+              href="https://linkedin.com/in/dhanush-shankar-u"
               target="_blank"
               rel="noopener noreferrer"
               className="accent-underline block"
